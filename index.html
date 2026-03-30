@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacra | Semantic AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="ai-brain-log" style="position: fixed; right: 0; top: 0; width: 350px; height: 100vh; background: rgba(5, 10, 20, 0.9); color: #00ffcc; font-family: monospace; font-size: 13px; padding: 20px; box-sizing: border-box; overflow-y: auto; z-index: 100; border-left: 1px solid #333; box-shadow: -5px 0 20px rgba(0,255,204,0.05);">
+        <h3 style="color: #fff; margin-top: 0; font-family: 'Inter', sans-serif; border-bottom: 1px solid #333; padding-bottom: 10px; font-weight: 500;">OLLAMA DATA STREAM</h3>
+        <div id="brain-terminal" style="white-space: pre-wrap; word-wrap: break-word;"></div>
+    </div>
+
+    <div id="app" style="margin-right: 350px;">
+        <header>
+            <div class="logo">SIMULACRA v0.2</div>
+            <div class="controls">
+                <button id="audio-mode-toggle" title="Toggle Hands-Free Audio Mode">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor"
+                            d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                        <path fill="currentColor"
+                            d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+                    </svg>
+                </button>
+                <button id="clear-chat" title="Clear Conversation">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor"
+                            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main id="chat-container">
+            <div id="welcome-message">
+                <h1>Hello.</h1>
+                <p>I am Simulacra. What's up?</p>
+            </div>
+            <!-- Messages go here -->
+            <div id="typing-indicator" class="message ai typing" style="display: none;">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="input-wrapper">
+                <input type="text" id="user-input" placeholder="Type a message..." autocomplete="off">
+                <button id="send-btn">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                    </svg>
+                </button>
+            </div>
+        </footer>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
